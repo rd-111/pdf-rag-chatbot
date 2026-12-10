@@ -38,3 +38,15 @@ def load_index() -> FAISS | None:
         get_embeddings(),
         allow_dangerous_deserialization=True,
     )
+
+
+def get_indexed_files(index: FAISS) -> list[str]:
+    """Return the unique source filenames stored in a FAISS index."""
+    documents = getattr(getattr(index, "docstore", None), "_dict", {}).values()
+    return sorted(
+        {
+            document.metadata["source"]
+            for document in documents
+            if document.metadata.get("source")
+        }
+    )
