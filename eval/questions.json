@@ -1,0 +1,59 @@
+
+[
+  {
+    "question": "What are the Program Educational Objectives (PEOs) of the Computer Engineering programme?",
+    "expected_keywords": ["educational", "objectives"],
+    "expected_page": 3,
+    "answerable": true
+  },
+  {
+    "question": "What are the Program Outcomes defined in the syllabus?",
+    "expected_keywords": ["outcomes", "engineering"],
+    "expected_page": 5,
+    "answerable": true
+  },
+  {
+    "question": "What subjects are included in Semester V of the Computer Engineering curriculum?",
+    "expected_keywords": ["Semester V", "curriculum"],
+    "expected_page": 10,
+    "answerable": true
+  },
+  {
+    "question": "What topics are covered in Software Engineering and Modelling?",
+    "expected_keywords": ["software", "modelling"],
+    "expected_page": 53,
+    "answerable": true
+  },
+  {
+    "question": "What topics are included in the Machine Learning course?",
+    "expected_keywords": ["machine learning", "algorithms"],
+    "expected_page": 56,
+    "answerable": true
+  },
+  {
+    "question": "What practical experiments are included in the Machine Learning Lab?",
+    "expected_keywords": ["experiments", "machine learning"],
+    "expected_page": 56,
+    "answerable": true
+  },
+  {
+    "question": "Which subjects are offered under Elective II?",
+    "expected_keywords": ["Quantum Computing", "Distributed System", "UX/UI Design", "System Programming"],
+    "expected_page": 14,
+    "answerable": true
+  },
+  {
+    "question": "What guidelines and assignments are included in Software Engineering Laboratory?",
+    "expected_keywords": ["SRS", "UML", "testing", "Agile"],
+    "expected_page": 63,
+    "answerable": true
+  },
+  {
+    "question": "Who won the 2018 FIFA World Cup?",
+    "answerable": false
+  },
+  {
+    "question": "What is the current stock price of Google?",
+    "answerable": false
+  }
+]
