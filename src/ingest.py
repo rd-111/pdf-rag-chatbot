@@ -47,4 +47,7 @@ def split_docs(docs: list[Document]) -> list[Document]:
     chunks = splitter.split_documents(docs)
     for chunk_id, chunk in enumerate(chunks):
         chunk.metadata["chunk_id"] = chunk_id
+        filename = chunk.metadata.get("source", "unknown")
+        page = chunk.metadata.get("page", "unknown")
+        chunk.page_content = f"Source: {filename}, page {page}\n{chunk.page_content}"
     return chunks

@@ -1,8 +1,16 @@
 """Question condensation and grounded answer generation."""
 
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 
-from src.config import LLM_MODEL, get_api_key
+from src.config import (
+    LLM_MODEL,
+    LLM_PROVIDER,
+    SARVAM_API_BASE,
+    SARVAM_MODEL,
+    get_api_key,
+    get_sarvam_api_key,
+)
 from src.prompts import ANSWER_PROMPT, CONDENSE_PROMPT
 
 
@@ -19,12 +27,19 @@ def _response_text(response) -> str:
     return "".join(parts).strip()
 
 
-def _get_llm() -> ChatGoogleGenerativeAI:
-    """Create the configured Gemini chat model."""
-    return ChatGoogleGenerativeAI(
-        model=LLM_MODEL,
+def _get_llm() -> ChatGoogleGenerativeAI | ChatOpenAI:
+    """Create the configured Gemini or Sarvam chat model."""
+    if LLM_PROVIDER == "gemini":
+        return ChatGoogleGenerativeAI(
+            model=LLM_MODEL,
+            temperature=0,
+            google_api_key=get_api_key(),
+        )
+    return ChatOpenAI(
+        model=SARVAM_MODEL,
         temperature=0,
-        google_api_key=get_api_key(),
+        api_key=get_sarvam_api_key(),
+        base_url=SARVAM_API_BASE,
     )
 
 
@@ -43,7 +58,7 @@ def condense_question(question: str, history: list[dict]) -> str:
         response = _get_llm().invoke(prompt)
     except Exception:
         raise RuntimeError(
-            "Gemini request failed. Check the API key, rate limit, and network connection."
+            "LLM request failed. Check the selected provider's API key, rate limit, and network connection."
         ) from None
     return _response_text(response)
 
@@ -62,7 +77,7 @@ def answer(question: str, history: list[dict], index, top_k: int = 4) -> dict:
         response = _get_llm().invoke(prompt)
     except Exception:
         raise RuntimeError(
-            "Gemini request failed. Check the API key, rate limit, and network connection."
+            "LLM request failed. Check the selected provider's API key, rate limit, and network connection."
         ) from None
 
     sources = [

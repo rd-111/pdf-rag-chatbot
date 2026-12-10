@@ -5,10 +5,8 @@ import re
 import time
 from pathlib import Path
 
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-from src.chain import answer
-from src.config import LLM_MODEL, get_api_key
+from src.chain import _get_llm, answer
+from src.config import LLM_PROVIDER, get_api_key, get_sarvam_api_key
 from src.ingest import load_pdf, split_docs
 from src.vectorstore import build_index
 
@@ -71,19 +69,12 @@ def _rate(hits: int, total: int, answered: int, expected: int) -> str:
 
 def main() -> None:
     """Check API availability, evaluate questions, and save successful results."""
-    api_key = get_api_key()
+    api_key = get_api_key() if LLM_PROVIDER == "gemini" else get_sarvam_api_key()
     try:
-        probe = ChatGoogleGenerativeAI(
-            model=LLM_MODEL,
-            temperature=0,
-            google_api_key=api_key,
-            timeout=15,
-            max_retries=0,
-        )
-        probe.invoke("Reply with OK.")
+        _get_llm().invoke("Reply with OK.")
     except Exception as error:
         error_type, message = _exception_details(error, api_key)
-        print(f"Gemini API unavailable; evaluation skipped: {error_type}: {message}")
+        print(f"Selected LLM provider unavailable; evaluation skipped: {error_type}: {message}")
         return
 
     questions_path = Path("eval/questions.json")
