@@ -18,4 +18,4 @@
 - Keyword hit rate: 6/8 (75.0%; answered 8/8)
 - Source page hit rate: 2/8 (25.0%; answered 8/8)
 - Correct refusal rate: 2/2 (100.0%; answered 2/2)
-- Successfully answered: 10/10
+- Responses produced: 10/10
